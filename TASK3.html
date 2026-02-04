@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Registration Form Validation</title>
+    <script>
+        function validateForm() {
+            // Get form values
+            var username = document.getElementById("username").value;
+            var password = document.getElementById("password").value;
+            var confirmPassword = document.getElementById("confirmPassword").value;
+            var email = document.getElementById("email").value;
+            var mobile = document.getElementById("mobile").value;
+
+            // Username validation
+            if (username === "") {
+                alert("Username should not be empty");
+                return false;
+            }
+
+            // Password length validation
+            if (password.length < 6) {
+                alert("Password must be at least 6 characters long");
+                return false;
+            }
+
+            // Password match validation
+            if (password !== confirmPassword) {
+                alert("Password and Confirm Password must be the same");
+                return false;
+            }
+
+            // Email format validation
+            var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email)) {
+                alert("Please enter a valid email address");
+                return false;
+            }
+
+            // Mobile number validation
+            var mobilePattern = /^[0-9]{10}$/;
+            if (!mobilePattern.test(mobile)) {
+                alert("Mobile number must contain exactly 10 digits");
+                return false;
+            }
+
+            alert("Registration Successful!");
+            return true;
+        }
+    </script>
+</head>
+<body>
+
+    <h2>Registration Form</h2>
+
+    <form onsubmit="return validateForm()">
+        Username: <br>
+        <input type="text" id="username"><br><br>
+
+        Password: <br>
+        <input type="password" id="password"><br><br>
+
+        Confirm Password: <br>
+        <input type="password" id="confirmPassword"><br><br>
+
+        Email: <br>
+        <input type="text" id="email"><br><br>
+
+        Mobile Number: <br>
+        <input type="text" id="mobile"><br><br>
+
+        <input type="submit" value="Register">
+        <input type="reset" value="Reset">
+    </form>
+
+</body>
+</html>
